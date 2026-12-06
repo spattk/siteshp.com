@@ -1,0 +1,19 @@
+{{ partial "header.html" . }}
+{{ if not .IsHome }}
+<h1>{{ .Title | markdownify }}</h1>
+{{ end }}
+{{ .Content }}
+{{ $pages := .RegularPages }}
+{{ if .IsHome }}{{ $pages = where .Site.RegularPages "Section" "ne" "about" }}{{ end }}
+{{ range $pages.GroupByDate "2006" }}
+<h3 class="post-year">{{ .Key }}</h3>
+<ul class="posts">
+  {{ range .Pages }}
+  <li>
+    <span class="date">{{ .Date.Format "02 Jan 2006" }}</span>
+    <a href="{{ .RelPermalink }}">{{ .Title | markdownify }}</a>
+  </li>
+  {{ end }}
+</ul>
+{{ end }}
+{{ partial "footer.html" . }}
