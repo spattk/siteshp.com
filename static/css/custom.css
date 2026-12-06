@@ -19,6 +19,33 @@ body {
   font-family: var(--font-body);
 }
 
+/* ===== post list (home + section pages) ===== */
+h3.post-year {
+  font-size: 1.25rem;
+  font-weight: 600;
+  margin: 2rem 0 0.5rem;
+}
+
+ul.posts {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+ul.posts li {
+  line-height: 1.5;
+  margin: 0 0 0.7rem;
+  display: flex;
+  gap: 1.25rem;
+}
+
+ul.posts .date {
+  flex: 0 0 6.5em;
+  color: var(--text-muted);
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
 a {
   color: var(--accent);
 }
