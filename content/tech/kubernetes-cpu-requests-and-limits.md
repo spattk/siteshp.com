@@ -31,7 +31,7 @@ If you're running a Go-based application within Kubernetes pods, the following p
 
 The maximum number of CPUs that can execute Go code simultaneously is usually controlled by `GOMAXPROCS`.
 
-A small clarification: `GOMAXPROCS` doesn't specify the total number of OS threads or goroutines. It controls how many OS threads can execute Go code simultaneously.
+> **A small clarification: `GOMAXPROCS` controls the maximum number of threads that can execute Go code simultaneously. It doesn't mean Go will always create or utilize that many threads. The actual parallelism depends on how much concurrent work the application has.**
 
 Before Go 1.25, the default `GOMAXPROCS` was based on the number of logical CPUs available to the process.
 
